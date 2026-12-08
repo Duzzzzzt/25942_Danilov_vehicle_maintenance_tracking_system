@@ -39,6 +39,7 @@
 *.app
 
 # Build directories
+build/
 [Bb]uild/
 [Bb]uild-*/
 cmake-build-*/
@@ -66,3 +67,24 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# SQLite databases
+*.sqlite
+*.sqlite3
+
+# Учебные материалы (методичка, лекции) — не коммитим.
+# В docs/ остаются только проектные документы и docs/superpowers/.
+docs/*
+!docs/superpowers/
+!docs/architecture.md
+!docs/demo-scenario.md
+!docs/defense-qa.md
+
+# IDE
+.vscode/
+
+
+tests/
+docs/
+scripts/
+ 
