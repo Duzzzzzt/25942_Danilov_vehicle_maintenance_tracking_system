@@ -3,8 +3,14 @@
 #include <memory>
 #include <string>
 
+#include "models/money.hpp"
+
 namespace auto_service {
 
+/**
+ * \brief Базовый класс автомобиля.
+ * \details Полиморфная иерархия: легковой, грузовой, мотоцикл.
+ */
 class Vehicle {
     int id = 0;
     int owner_id = 0;
@@ -19,7 +25,8 @@ public:
     virtual ~Vehicle() = default;
 
     virtual std::string get_kind() const = 0;
-    virtual std::string get_kind_title() const = 0;
+    virtual Money get_labor_rate() const = 0;
+    virtual int get_service_interval_km() const = 0;
 
     int get_id() const;
     void set_id(int value);
@@ -46,26 +53,46 @@ public:
     void set_mileage(int value);
 };
 
+/**
+ * \brief Легковой автомобиль.
+ */
 class PassengerCar : public Vehicle {
 public:
     std::string get_kind() const override;
-    std::string get_kind_title() const override;
+    Money get_labor_rate() const override;
+    int get_service_interval_km() const override;
 };
 
+/**
+ * \brief Грузовой автомобиль.
+ */
 class Truck : public Vehicle {
 public:
     std::string get_kind() const override;
-    std::string get_kind_title() const override;
+    Money get_labor_rate() const override;
+    int get_service_interval_km() const override;
 };
 
+/**
+ * \brief Мотоцикл.
+ */
 class Motorcycle : public Vehicle {
 public:
     std::string get_kind() const override;
-    std::string get_kind_title() const override;
+    Money get_labor_rate() const override;
+    int get_service_interval_km() const override;
 };
 
+/**
+ * \brief Фабрика автомобилей по строковому типу.
+ */
 class VehicleFactory {
 public:
+    /**
+     * \brief Создаёт автомобиль по строковому типу.
+     * \param kind passenger, truck или motorcycle
+     * \throw std::invalid_argument при неизвестном типе
+     */
     static std::unique_ptr<Vehicle> create(const std::string& kind);
 };
 

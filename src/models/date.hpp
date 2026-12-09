@@ -4,6 +4,10 @@
 
 namespace auto_service {
 
+/**
+ * \brief Дата в формате год-месяц-день.
+ * \details В базе данных хранится ISO-строкой YYYY-MM-DD.
+ */
 class Date {
     int year;
     int month;

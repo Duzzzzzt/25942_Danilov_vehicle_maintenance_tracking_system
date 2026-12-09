@@ -6,6 +6,9 @@
 
 namespace auto_service {
 
+/**
+ * \brief Владелец автомобиля.
+ */
 class Owner {
     int id = 0;
     std::string full_name;

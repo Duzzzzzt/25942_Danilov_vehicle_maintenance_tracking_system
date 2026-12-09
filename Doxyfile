@@ -1,0 +1,36 @@
+# Doxygen configuration for the vehicle maintenance project.
+# Run: doxygen Doxyfile
+# Result: build/doxygen/html/index.html
+
+PROJECT_NAME           = "Vehicle Maintenance Tracking"
+PROJECT_BRIEF          = "Учёт технического обслуживания автомобилей"
+OUTPUT_DIRECTORY       = build/doxygen
+OUTPUT_LANGUAGE        = Russian
+INPUT_ENCODING         = UTF-8
+
+INPUT                  = src/models src/database src/services
+FILE_PATTERNS          = *.hpp *.cpp
+RECURSIVE              = NO
+EXCLUDE_PATTERNS       = */build/*
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = NO
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+DOT_NUM_THREADS        = 0
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
+
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_LOGFILE           = build/doxygen/warnings.log

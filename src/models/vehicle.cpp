@@ -93,24 +93,36 @@ std::string PassengerCar::get_kind() const {
     return "passenger";
 }
 
-std::string PassengerCar::get_kind_title() const {
-    return "Легковой";
+Money PassengerCar::get_labor_rate() const {
+    return Money(150000);
+}
+
+int PassengerCar::get_service_interval_km() const {
+    return 15000;
 }
 
 std::string Truck::get_kind() const {
     return "truck";
 }
 
-std::string Truck::get_kind_title() const {
-    return "Грузовой";
+Money Truck::get_labor_rate() const {
+    return Money(250000);
+}
+
+int Truck::get_service_interval_km() const {
+    return 20000;
 }
 
 std::string Motorcycle::get_kind() const {
     return "motorcycle";
 }
 
-std::string Motorcycle::get_kind_title() const {
-    return "Мотоцикл";
+Money Motorcycle::get_labor_rate() const {
+    return Money(120000);
+}
+
+int Motorcycle::get_service_interval_km() const {
+    return 10000;
 }
 
 std::unique_ptr<Vehicle> VehicleFactory::create(const std::string& kind) {

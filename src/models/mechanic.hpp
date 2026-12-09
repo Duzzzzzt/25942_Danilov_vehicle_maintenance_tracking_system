@@ -4,6 +4,9 @@
 
 namespace auto_service {
 
+/**
+ * \brief Механик автосервиса.
+ */
 class Mechanic {
     int id = 0;
     std::string full_name;

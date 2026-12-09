@@ -72,19 +72,13 @@ Testing/
 *.sqlite
 *.sqlite3
 
-# Учебные материалы (методичка, лекции) — не коммитим.
-# В docs/ остаются только проектные документы и docs/superpowers/.
 docs/*
-!docs/superpowers/
+docs/superpowers/
 !docs/architecture.md
-!docs/demo-scenario.md
-!docs/defense-qa.md
 
 # IDE
 .vscode/
 
-
-tests/
-docs/
+build/
 scripts/
- 
+AGENTS.md

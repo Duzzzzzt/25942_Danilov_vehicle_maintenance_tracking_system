@@ -44,10 +44,6 @@ long long Money::get_kopecks() const {
     return this->kopecks;
 }
 
-double Money::get_rubles() const {
-    return static_cast<double>(this->kopecks) / 100.0;
-}
-
 std::string Money::to_string() const {
     const long long rubles = this->kopecks / 100;
     const long long cents = this->kopecks % 100;
