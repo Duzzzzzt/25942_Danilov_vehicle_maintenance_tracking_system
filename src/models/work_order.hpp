@@ -43,10 +43,7 @@ public:
     void add_item(std::unique_ptr<OrderItem> item);
 
     Money get_total() const;
-    /**
-     * \brief Закрывает заказ.
-     * \throw std::runtime_error если заказ пуст или уже закрыт.
-     */
+
     void close();
 };
 
