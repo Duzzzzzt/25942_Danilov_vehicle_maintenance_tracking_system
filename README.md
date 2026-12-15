@@ -6,15 +6,36 @@
 
 Стек: C++17, Qt 6 Widgets, SQLite, CMake.
 
+Отчетный документ: docs/report.docx
 
+## Требования
+
+- CMake 3.16+
+- Компилятор C++17
+- Qt 6 Widgets
+- SQLite 3
+- Google Test
 
 ## Сборка и запуск
 
 ```bash
-sudo apt install qt6-base-dev libqt6sql6-sqlite libsqlite3-dev cmake g++
-cmake -S . -B build
+cmake -S. -B build
 cmake --build build
-./build/vmt_app
+./build/vmt_app --db vmt.sqlite
 ```
+
+## На windows исполняемый файл
+
+```bash
+build/vmt_app.exe --db vmt.sqlite
+```
+
+## Запуск тестов 
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+
 
 
