@@ -1,12 +1,18 @@
 cmake_minimum_required(VERSION 3.16)
-project(vehicle_maintenance_tracking_system LANGUAGES CXX)
+project(vehicle_maintenance_tracking_system LANGUAGES C CXX)
+
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets)
-find_package(SQLite3 REQUIRED)
-find_package(GTest REQUIRED)
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
+include(cmake/Dependencies.cmake)
 
 add_library(vmt_core STATIC
     src/models/date.cpp
@@ -32,7 +38,7 @@ add_library(vmt_database STATIC
     src/database/order_repository.cpp
     src/database/maintenance_repository.cpp
 )
-target_link_libraries(vmt_database PUBLIC vmt_core SQLite::SQLite3)
+target_link_libraries(vmt_database PUBLIC vmt_core ${VMT_SQLITE_TARGET})
 
 add_library(vmt_services STATIC
     src/services/app_service.cpp
@@ -45,32 +51,47 @@ add_executable(vmt_app
     src/ui/main_window.cpp
 )
 target_link_libraries(vmt_app PRIVATE vmt_services Qt6::Widgets)
+if(TARGET qt_runtime)
+    add_dependencies(vmt_app qt_runtime)
+endif()
 
-enable_testing()
+include(CTest)
 
-function(add_vmt_test name)
-    add_executable(${name} tests/${name}.cpp)
-    target_link_libraries(${name} PRIVATE vmt_core GTest::gtest_main)
-    add_test(NAME ${name} COMMAND ${name})
-endfunction()
+if(BUILD_TESTING)
+    find_package(GTest QUIET)
+    if(NOT GTest_FOUND)
+        include(FetchContent)
+        FetchContent_Declare(
+            googletest
+            URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip)
+        set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+        FetchContent_MakeAvailable(googletest)
+    endif()
 
-function(add_vmt_database_test name)
-    add_executable(${name} tests/${name}.cpp)
-    target_link_libraries(${name} PRIVATE vmt_database GTest::gtest_main)
-    add_test(NAME ${name} COMMAND ${name})
-endfunction()
+    function(add_vmt_test name)
+        add_executable(${name} tests/${name}.cpp)
+        target_link_libraries(${name} PRIVATE vmt_core GTest::gtest_main)
+        add_test(NAME ${name} COMMAND ${name})
+    endfunction()
 
-function(add_vmt_services_test name)
-    add_executable(${name} tests/${name}.cpp)
-    target_link_libraries(${name} PRIVATE vmt_services GTest::gtest_main)
-    add_test(NAME ${name} COMMAND ${name})
-endfunction()
+    function(add_vmt_database_test name)
+        add_executable(${name} tests/${name}.cpp)
+        target_link_libraries(${name} PRIVATE vmt_database GTest::gtest_main)
+        add_test(NAME ${name} COMMAND ${name})
+    endfunction()
 
-add_vmt_test(date_test)
-add_vmt_test(money_test)
-add_vmt_test(owner_test)
-add_vmt_test(vehicle_test)
-add_vmt_test(order_item_test)
-add_vmt_test(planned_maintenance_test)
-add_vmt_database_test(repository_test)
-add_vmt_services_test(seed_service_test)
+    function(add_vmt_services_test name)
+        add_executable(${name} tests/${name}.cpp)
+        target_link_libraries(${name} PRIVATE vmt_services GTest::gtest_main)
+        add_test(NAME ${name} COMMAND ${name})
+    endfunction()
+
+    add_vmt_test(date_test)
+    add_vmt_test(money_test)
+    add_vmt_test(owner_test)
+    add_vmt_test(vehicle_test)
+    add_vmt_test(order_item_test)
+    add_vmt_test(planned_maintenance_test)
+    add_vmt_database_test(repository_test)
+    add_vmt_services_test(seed_service_test)
+endif()
